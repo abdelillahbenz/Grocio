@@ -1,0 +1,199 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: planner
+    description: Grocery planning operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /planner/catalog:
+    get:
+      operationId: getPlannerCatalog
+      tags: [planner]
+      summary: Get planner catalog
+      description: Returns sample shops, dietary preferences, and supported planning options.
+      responses:
+        "200":
+          description: Planner catalog
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlannerCatalog"
+  /planner/generate:
+    post:
+      operationId: generateMealPlan
+      tags: [planner]
+      summary: Generate an optimized grocery plan
+      description: Selects reusable recipes and groceries that fit the requested budget.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MealPlanInput"
+      responses:
+        "200":
+          description: Generated meal plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MealPlan"
+        "400":
+          description: Invalid planning request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    PlannerCatalog:
+      type: object
+      properties:
+        shops:
+          type: array
+          items:
+            type: string
+        preferences:
+          type: array
+          items:
+            type: string
+        maxDays:
+          type: number
+      required: [shops, preferences, maxDays]
+    MealPlanInput:
+      type: object
+      properties:
+        budget:
+          type: number
+          minimum: 1
+        days:
+          type: number
+          minimum: 1
+          maximum: 14
+        shop:
+          type: string
+        people:
+          type: number
+          minimum: 1
+          maximum: 12
+        preference:
+          type: string
+        exclusions:
+          type: array
+          items:
+            type: string
+      required: [budget, days, shop, people, preference, exclusions]
+    MealPlan:
+      type: object
+      properties:
+        request:
+          $ref: "#/components/schemas/MealPlanInput"
+        summary:
+          $ref: "#/components/schemas/PlanSummary"
+        days:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanDay"
+        shoppingList:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShoppingItem"
+        alternatives:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanAlternative"
+      required: [request, summary, days, shoppingList, alternatives]
+    PlanSummary:
+      type: object
+      properties:
+        total:
+          type: number
+        remaining:
+          type: number
+        meals:
+          type: number
+        products:
+          type: number
+        label:
+          type: string
+      required: [total, remaining, meals, products, label]
+    PlanDay:
+      type: object
+      properties:
+        day:
+          type: string
+        meals:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanMeal"
+      required: [day, meals]
+    PlanMeal:
+      type: object
+      properties:
+        type:
+          type: string
+        name:
+          type: string
+        ingredients:
+          type: array
+          items:
+            type: string
+      required: [type, name, ingredients]
+    ShoppingItem:
+      type: object
+      properties:
+        product:
+          type: string
+        quantity:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        checked:
+          type: boolean
+      required: [product, quantity, price, category, checked]
+    PlanAlternative:
+      type: object
+      properties:
+        label:
+          type: string
+        total:
+          type: number
+        description:
+          type: string
+      required: [label, total, description]
+

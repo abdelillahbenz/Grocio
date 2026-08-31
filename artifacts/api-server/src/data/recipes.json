@@ -1,0 +1,83 @@
+{
+  "shops": ["Biedronka", "Lidl", "Żabka", "Kaufland"],
+  "preferences": ["normal", "vegetarian", "high-protein", "family"],
+  "recipes": [
+    {
+      "name": "Scrambled eggs with toast",
+      "type": "Breakfast",
+      "preferences": ["normal", "vegetarian", "family"],
+      "exclusions": ["egg"],
+      "ingredients": [
+        { "product": "Eggs", "quantity": "3", "price": 2.99, "category": "Dairy & eggs" },
+        { "product": "Bread", "quantity": "2 slices", "price": 0.8, "category": "Bakery" },
+        { "product": "Tomato", "quantity": "1", "price": 1.2, "category": "Vegetables" }
+      ]
+    },
+    {
+      "name": "Banana oatmeal",
+      "type": "Breakfast",
+      "preferences": ["normal", "vegetarian", "high-protein", "family"],
+      "exclusions": ["milk", "banana"],
+      "ingredients": [
+        { "product": "Rolled oats", "quantity": "80 g", "price": 0.75, "category": "Pantry" },
+        { "product": "Milk", "quantity": "200 ml", "price": 0.7, "category": "Dairy & eggs" },
+        { "product": "Banana", "quantity": "1", "price": 1.1, "category": "Fruit" }
+      ]
+    },
+    {
+      "name": "Chicken, rice & vegetables",
+      "type": "Lunch",
+      "preferences": ["normal", "high-protein", "family"],
+      "exclusions": ["chicken"],
+      "ingredients": [
+        { "product": "Chicken breast", "quantity": "250 g", "price": 6.5, "category": "Meat" },
+        { "product": "Rice", "quantity": "150 g", "price": 1.05, "category": "Pantry" },
+        { "product": "Frozen vegetables", "quantity": "200 g", "price": 2.4, "category": "Vegetables" }
+      ]
+    },
+    {
+      "name": "Pasta with tomato sauce",
+      "type": "Lunch",
+      "preferences": ["normal", "vegetarian", "family"],
+      "exclusions": ["tomato", "pasta"],
+      "ingredients": [
+        { "product": "Pasta", "quantity": "180 g", "price": 1.8, "category": "Pantry" },
+        { "product": "Diced tomatoes", "quantity": "1 can", "price": 2.6, "category": "Pantry" },
+        { "product": "Onion", "quantity": "1", "price": 0.55, "category": "Vegetables" }
+      ]
+    },
+    {
+      "name": "Cottage cheese sandwiches",
+      "type": "Dinner",
+      "preferences": ["normal", "vegetarian", "family"],
+      "exclusions": ["milk", "bread"],
+      "ingredients": [
+        { "product": "Bread", "quantity": "3 slices", "price": 1.2, "category": "Bakery" },
+        { "product": "Cottage cheese", "quantity": "100 g", "price": 2.2, "category": "Dairy & eggs" },
+        { "product": "Cucumber", "quantity": "1/2", "price": 0.8, "category": "Vegetables" }
+      ]
+    },
+    {
+      "name": "Tuna salad",
+      "type": "Dinner",
+      "preferences": ["normal", "high-protein"],
+      "exclusions": ["tuna"],
+      "ingredients": [
+        { "product": "Tuna", "quantity": "1 can", "price": 4.5, "category": "Pantry" },
+        { "product": "Corn", "quantity": "1/2 can", "price": 1.1, "category": "Pantry" },
+        { "product": "Cucumber", "quantity": "1/2", "price": 0.8, "category": "Vegetables" }
+      ]
+    },
+    {
+      "name": "Rice with vegetables and egg",
+      "type": "Lunch",
+      "preferences": ["vegetarian", "normal", "family"],
+      "exclusions": ["egg"],
+      "ingredients": [
+        { "product": "Rice", "quantity": "150 g", "price": 1.05, "category": "Pantry" },
+        { "product": "Frozen vegetables", "quantity": "250 g", "price": 3, "category": "Vegetables" },
+        { "product": "Eggs", "quantity": "2", "price": 2, "category": "Dairy & eggs" }
+      ]
+    }
+  ]
+}
