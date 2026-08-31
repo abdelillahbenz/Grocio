@@ -5,7 +5,7 @@ services:
     runtime: node
     plan: free
     rootDir: .
-    buildCommand: corepack enable && corepack prepare pnpm@latest --activate && pnpm install && pnpm --filter @workspace/api-server run build
+    buildCommand: pnpm install && pnpm --filter @workspace/api-server run build
     startCommand: pnpm --filter @workspace/api-server run start
     envVars:
       - key: PORT
@@ -18,7 +18,7 @@ services:
     name: grocio-web
     runtime: static
     rootDir: .
-    buildCommand: corepack enable && corepack prepare pnpm@latest --activate && pnpm install && PORT=5173 BASE_PATH=/ pnpm --filter @workspace/grocio run build
+    buildCommand: pnpm install && PORT=5173 BASE_PATH=/ pnpm --filter @workspace/grocio run build
     staticPublishPath: artifacts/grocio/dist/public
     envVars:
       # Set this to the grocio-api service's public URL (e.g.
