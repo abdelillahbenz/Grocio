@@ -17,7 +17,6 @@ services:
   - type: web
     name: grocio-web
     runtime: static
-    plan: free
     rootDir: .
     buildCommand: corepack enable && corepack prepare pnpm@latest --activate && pnpm install && PORT=5173 BASE_PATH=/ pnpm --filter @workspace/grocio run build
     staticPublishPath: artifacts/grocio/dist/public
